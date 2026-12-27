@@ -1,0 +1,13 @@
+{
+  "name": "puniyu",
+  "id": "com.puniyu.app",
+  "version": "1.0.0",
+  "build": 1,
+  "rust": ".",
+  "root": "App",
+  "icon": "assets/icons/icon.png",
+  "singleInstance": true,
+  "application": {
+    "quitMode": "lastWindowClosed"
+  }
+}

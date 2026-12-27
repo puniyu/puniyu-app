@@ -1,26 +1,34 @@
 set windows-shell := ["powershell.exe", "-c"]
-set shell := ["bash", "-cu"]
 
-set-app-name:
-    dart run change_app_package_name:main "com.puniyu.app"
-    dart run rename_app:main all="puniyu"
+default:
+    @just --list
 
-set-app-icon:
-    dart run flutter_launcher_icons
+check:
+    cargo fmt --check
+    nsh check
+    cargo clippy --locked
 
-gen:
-    just gen-l10n
-    just gen-runner
-gen-l10n:
-    flutter gen-l10n
+test:
+    nsh test
 
-gen-runner:
-    dart run build_runner build
-run: 
-    flutter run
-    
-run-windows: 
-    flutter run -d windows
+run:
+    nsh run
+
+build:
+    nsh build
+
+package target:
+    nsh package --target {{target}}
+
+run-windows:
+    nsh run --target windows
+
+run-ios:
+    nsh run --target ios
 
 run-android:
-    flutter run -d android
+    nsh run --target android
+
+build-ios: (package "ios")
+
+build-android: (package "android")

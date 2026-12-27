@@ -1,9 +1,6 @@
 .idea/
-
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
+.DS_Store
+.nsh/
+target/
 build/
-.fvm/
-# Widget Preview related
-.widget_preview/
+dist/
